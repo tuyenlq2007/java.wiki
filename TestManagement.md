@@ -1,50 +1,175 @@
 # Plan Test
 ## Test Quality of Requirements (Static testing)
 ### There are 2 kinds of requirement:
-1. Functional requirement:
+#### Functional requirement:
+#####	what the machine should do:
+* input
+* output
+* interface
+* response to events
 
-1.1  what the machine should do:
+#####	criteria:
+* completeness
+_all requirement are documented_
+* consistency
+_no conflict between requirements_
+* precision
+_no ambiguity in requirement_
 
-1.1.1 input
+#### Quality requirement
+#####	quality of which is delivers:
+* performance
+* real-time
+* reliability
+* usability / visual appeal
+* security
+* ability to change
+_code quality.._
 
-1.1.2 output
+### Reference:
+Requirement must be
+1.	Completeness
+2.	Unambiguity
+3.	Testable
+### Testing Techniques used for Static Testing
+#### Informal Review
+•	Not follow any process
+#### Technical Review:
+•	A team
+o	Requirement Spec
+#### Walkthrough
+•	Author of Work product explains and participants can ask questions
+#### Inspection
+•	Following checklist
+ 
+## Risk Estimation
+Project Risks estimation:
+See kinds of risks in https://en.wikipedia.org/wiki/Risk-based_testing
+Test Risks Estimation
+TST-058-Testing Risks (E)
+## Test Strategy
+Test plan identifier
+1. Introduction (scope, risks, and objectives)
+Early planning has a number of advantages. It provides, for example, time
+to do a proper planning job, adequate time to include the stakeholders, early
+visibility of potential problems, and means of influencing the development
+plan (e.g., to develop in a sequence that expedites testing).
+The test planning activities must first of all aim at setting the scene for the
+testing assignment for the actors in accordance with the framework. The test
+planning for a test level must verify the mission and define the objectives—
+that is the goal or purpose, for the testing assignment. Based on this the more
+detailed planning can take place.
+2. Test item(s) (test object(s))
+Test level	Test basis	Coverage items
+Component testing	» Requirements
+» Detailed design
+» Code	» Statements
+» Decisions
+» Conditions
+Component integration
+testing	» Architectural design	» Internal interfaces
+» Individual parameters
+» Invariants
+System testing	 » Software requirements
+specification	» Requirements:
+- functional
+- nonfunctional
+System integration testing	 » Product design	» External interfaces
+» Individual parameters
+» Invariants
+Acceptance testing	» User requirements
+specification	» User manual
+» Requirements
+expressed as
+- use cases
+- business scenarios
+Static test	 » Documents the static
+test is based on	» Pages
+» Requirements
+» Test cases
 
-1.1.3 interface
+3. Features to be tested( Test Conditions)
+The example here is based on the EuroBonus scheme of StarAlliance. This
+short description is taken from the SAS Web site:
+There are 3 member levels: Basis, Silver, Gold.
+Your member level is determined by the number of Basis Points you earn within your
+personal 12-months period. You will automatically be upgraded to Silver Member if you
+earn 20.000 Basis Points during your earning period.
+If you earn 50.000 Basis Points in the period, you become a Gold Member. The earning
+period runs from the first day in the joining month and 12 months forward.
+Some of the test conditions that which can be extracted from this are:
+1) When the sum of basis points is less than 20.000, the member status is
+Basis.
+2) When the sum of basis points is equal to or greater than 20.000, the
+member level is set to Silver.
+3) When the sum of basis points is equal to or greater than 50.000, the
+member level is set to Gold.
+There are many more—and just as many questions to be posed!
+4. Features not to be tested
+5. Approach (targets, techniques, templates
+The approach must at least cover:
+ The test methods and test techniques to use
+ The structure of the test specification to be produced and used
+ The tools to be used
+ The interface with configuration management
+ Measurements to collect
+ Important constraints, such as availability or “fixed” deadline
+for the testing we are planning for.
+First of all, the test object determines the method:
+ If the test object is something that can be read or looked at, the
+method is static test—the specific choice of static test type(s) depends
+on the criticality of the object.
+ If the test object is executable software, the method is dynamic test.
+6. Item pass/fail criteria (exit criteria including coverage criteria)
+Completion criteria for the test may be specified as follows:
+ Specified coverage has been achieved
+ Specified number of failures found per test effort has been achieved
+ No known serious faults
+ The benefits of the system are bigger than known problems
+Examples of combinations of completion criteria for each of the test levels
+may be:
+ Component testing
+ 100% statement coverage
+ 95% decision coverage
+ No known faults
+ Integration testing (both for components and systems)
+ 90% parameter coverage
+ 60% interface coverage
+ No known faults
+ System testing
+ 90% requirement coverage
+ 100% equivalence class coverage for specific requirements
+ No known failures of criticality 1 or 2
+ Stable number of failures per test hour for more than 20
+test hours
+ Acceptance testing
+ 100% business procedure coverage
+ No known failures of criticality 1
+7. Suspension criteria and resumption requirements
+8. Test deliverables (work products)
+Typical deliveries or work products from a test level are:
+ Level test plan(s)
+ Test specification(s): The work with the specification of the test groups, the test conditions, the
+test cases, and the test procedures are highly iterative
+ Test environment(s)
+ Test logs and journals
+ Test reports
 
-1.1.4 response to events
+9. Testing tasks (analysis, design, implementation, execution, evaluation,
+reporting, and closure; all broken down into more detailed activities in
+an appropriate work break down structure)
 
-1.2 criteria:
+10. Environmental needs
+11. Responsibilities
+12. Staffing and training needs
+13. Schedule
+14. Risks and contingencies
+Test plan approvals
+The level test plan produced and maintained in this process is input to
+all the other detailed test processes. They all have the level test plan as their
+reference point for information and decisions.
 
-1.2.1 completeness
-
-	1.2.1.1 all requirement are documented
-
-1.2.2 consistency
-
-	1.2.2.1 no conflict between requirements
-
-1.2.3 precision
-
-	1.2.3.1 no ambiguity in requirement
-
-
-
-2. 
-
-2. Quality Requierment
-
-2.1 quality of which is delivers:
-
-2.1.1 performance
-
-2.1.2 real-time
-
-2.1.3 reliability
-
-2.1.4 usability / visual appeal
-
-2.1.5 security
-
-2.1.6 ability to change
-
-2.1.7 code quality..
+Test Types
+Resource Selection
+Test Schedule
+Project Management Plan
