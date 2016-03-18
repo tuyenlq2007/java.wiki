@@ -32,6 +32,8 @@
 
 2. Quality Requirement
 
+2. Quality Requierment
+
 2.1 quality of which is delivers:
 
 2.1.1 performance
