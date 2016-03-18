@@ -53,6 +53,7 @@ TST-058-Testing Risks (E)
 # Test Strategy
 ## Test plan identifier
 ### 1. Introduction (scope, risks, and objectives)
+
 Early planning has a number of advantages. It provides, for example, time
 to do a proper planning job, adequate time to include the stakeholders, early
 visibility of potential problems, and means of influencing the development
@@ -62,6 +63,7 @@ testing assignment for the actors in accordance with the framework. The test
 planning for a test level must verify the mission and define the objectives—
 that is the goal or purpose, for the testing assignment. Based on this the more
 detailed planning can take place.
+
 ### 2. Test item(s) (test object(s))
 Test level	Test basis	Coverage items
 Component testing	» Requirements
@@ -92,22 +94,29 @@ test is based on	» Pages
 » Test cases
 
 ### 3. Features to be tested( Test Conditions)
-**The example here is based on the EuroBonus scheme of StarAlliance. This**
-**short description is taken from the SAS Web site:**
-There are 3 member levels: Basis, Silver, Gold.
-Your member level is determined by the number of Basis Points you earn within your
-personal 12-months period. You will automatically be upgraded to Silver Member if you
-earn 20.000 Basis Points during your earning period.
-If you earn 50.000 Basis Points in the period, you become a Gold Member. The earning
-period runs from the first day in the joining month and 12 months forward.
+
+**The example here is based on the EuroBonus scheme of StarAlliance. This short description is taken from the SAS Web site:**
+
+_There are 3 member levels: Basis, Silver, Gold._
+_Your member level is determined by the number of Basis Points you earn within your_
+_personal 12-months period. You will automatically be upgraded to Silver Member if you_
+_earn 20.000 Basis Points during your earning period._
+_If you earn 50.000 Basis Points in the period, you become a Gold Member. The earning_
+_period runs from the first day in the joining month and 12 months forward._
+
 **Some of the test conditions that which can be extracted from this are:**
+
 1) When the sum of basis points is less than 20.000, the member status is
 Basis.
+
 2) When the sum of basis points is equal to or greater than 20.000, the
 member level is set to Silver.
+
 3) When the sum of basis points is equal to or greater than 50.000, the
 member level is set to Gold.
+
 There are many more—and just as many questions to be posed!
+
 ### 4. Features not to be tested
 ### 5. Approach (targets, techniques, templates
 The approach must at least cover:
