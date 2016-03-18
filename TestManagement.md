@@ -27,7 +27,9 @@
 
 	1.2.3.1 no ambiguity in requirement
 
+
 2. Quality requirement
+
 2.1 quality of which is delivers:
 
 2.1.1 performance
