@@ -1,25 +1,25 @@
 # Plan Test
 ## Test Quality of Requirements (Static testing)
 ### There are 2 kinds of requirement:
-Functional requirement:
-o	what the machine should do:
+1. Functional requirement:
+* o	what the machine should do:
 	input
 	output
 	interface
 	response to events
-o	criteria:
+* o	criteria:
 	completeness
 •	all requirement are documented
 	consistency
 •	no conflict between requirements
 	precision
 •	no ambiguity in requirement
-Quality requirement
-o	quality of which is delivers:
+2. Quality requirement
+* o	quality of which is delivers:
 	performance
 	real-time
 	reliability
 	usability / visual appeal
 	security
 	ability to change
-•	code quality..
+* •	code quality..
