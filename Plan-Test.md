@@ -1,7 +1,7 @@
 
 ***
-# Plan Test
-## Test Quality of Requirements (Static testing)
+
+# Test Quality of Requirements (Static testing)
 ### There are 2 kinds of requirement:
 #### Functional requirement:
 #####	what the machine should do:
@@ -44,13 +44,14 @@ o	Requirement Spec
 #### Inspection
 •	Following checklist
  
-## Risk Estimation
-Project Risks estimation:
+# Risk Estimation
+## Project Risks estimation:
 See kinds of risks in https://en.wikipedia.org/wiki/Risk-based_testing
-Test Risks Estimation
+## Test Risks Estimation
 TST-058-Testing Risks (E)
-## Test Strategy
-Test plan identifier
+
+# Test Strategy
+## Test plan identifier
 1. Introduction (scope, risks, and objectives)
 Early planning has a number of advantages. It provides, for example, time
 to do a proper planning job, adequate time to include the stakeholders, early
@@ -171,8 +172,8 @@ The level test plan produced and maintained in this process is input to
 all the other detailed test processes. They all have the level test plan as their
 reference point for information and decisions.
 
-Test Types
-Resource Selection
-Test Schedule
-Project Management Plan
+## Test Types
+## Resource Selection
+## Test Schedule
+## Project Management Plan
 ***
