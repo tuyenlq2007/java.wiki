@@ -92,15 +92,15 @@ test is based on	» Pages
 » Test cases
 
 ### 3. Features to be tested( Test Conditions)
-The example here is based on the EuroBonus scheme of StarAlliance. This
-short description is taken from the SAS Web site:
+**The example here is based on the EuroBonus scheme of StarAlliance. This**
+**short description is taken from the SAS Web site:**
 There are 3 member levels: Basis, Silver, Gold.
 Your member level is determined by the number of Basis Points you earn within your
 personal 12-months period. You will automatically be upgraded to Silver Member if you
 earn 20.000 Basis Points during your earning period.
 If you earn 50.000 Basis Points in the period, you become a Gold Member. The earning
 period runs from the first day in the joining month and 12 months forward.
-Some of the test conditions that which can be extracted from this are:
+**Some of the test conditions that which can be extracted from this are:**
 1) When the sum of basis points is less than 20.000, the member status is
 Basis.
 2) When the sum of basis points is equal to or greater than 20.000, the
