@@ -2,43 +2,44 @@
 ## Test Quality of Requirements (Static testing)
 ### There are 2 kinds of requirement:
 1. Functional requirement:
- 	* what the machine should do:
 
-input
+1.1  what the machine should do:
 
-output
+1.1.1 input
 
-interface
+1.1.2 output
 
-response to events
+1.1.3 interface
 
- 	* criteria:
+1.1.4 response to events
 
-completeness
+1.2 criteria:
 
-	all requirement are documented
+1.2.1 completeness
 
-consistency
+	1.2.1.1 all requirement are documented
 
-	no conflict between requirements
+1.2.2 consistency
 
-precision
+	1.2.2.1 no conflict between requirements
 
-	no ambiguity in requirement
+1.2.3 precision
+
+	1.2.3.1 no ambiguity in requirement
 
 2. Quality requirement
-* quality of which is delivers:
+2.1 quality of which is delivers:
 
-performance
+2.1.1 performance
 
-real-time
+2.1.2 real-time
 
-reliability
+2.1.3 reliability
 
-usability / visual appeal
+2.1.4 usability / visual appeal
 
-security
+2.1.5 security
 
-ability to change
+2.1.6 ability to change
 
-code quality..
+2.1.7 code quality..
