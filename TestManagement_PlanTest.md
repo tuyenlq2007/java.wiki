@@ -52,7 +52,7 @@ TST-058-Testing Risks (E)
 
 # Test Strategy
 ## Test plan identifier
-1. Introduction (scope, risks, and objectives)
+### 1. Introduction (scope, risks, and objectives)
 Early planning has a number of advantages. It provides, for example, time
 to do a proper planning job, adequate time to include the stakeholders, early
 visibility of potential problems, and means of influencing the development
@@ -62,7 +62,7 @@ testing assignment for the actors in accordance with the framework. The test
 planning for a test level must verify the mission and define the objectives—
 that is the goal or purpose, for the testing assignment. Based on this the more
 detailed planning can take place.
-2. Test item(s) (test object(s))
+### 2. Test item(s) (test object(s))
 Test level	Test basis	Coverage items
 Component testing	» Requirements
 » Detailed design
@@ -91,7 +91,7 @@ test is based on	» Pages
 » Requirements
 » Test cases
 
-3. Features to be tested( Test Conditions)
+### 3. Features to be tested( Test Conditions)
 The example here is based on the EuroBonus scheme of StarAlliance. This
 short description is taken from the SAS Web site:
 There are 3 member levels: Basis, Silver, Gold.
@@ -108,8 +108,8 @@ member level is set to Silver.
 3) When the sum of basis points is equal to or greater than 50.000, the
 member level is set to Gold.
 There are many more—and just as many questions to be posed!
-4. Features not to be tested
-5. Approach (targets, techniques, templates
+### 4. Features not to be tested
+### 5. Approach (targets, techniques, templates
 The approach must at least cover:
  The test methods and test techniques to use
  The structure of the test specification to be produced and used
@@ -123,7 +123,7 @@ First of all, the test object determines the method:
 method is static test—the specific choice of static test type(s) depends
 on the criticality of the object.
  If the test object is executable software, the method is dynamic test.
-6. Item pass/fail criteria (exit criteria including coverage criteria)
+### 6. Item pass/fail criteria (exit criteria including coverage criteria)
 Completion criteria for the test may be specified as follows:
  Specified coverage has been achieved
  Specified number of failures found per test effort has been achieved
@@ -148,8 +148,8 @@ test hours
  Acceptance testing
  100% business procedure coverage
  No known failures of criticality 1
-7. Suspension criteria and resumption requirements
-8. Test deliverables (work products)
+### 7. Suspension criteria and resumption requirements
+### 8. Test deliverables (work products)
 Typical deliveries or work products from a test level are:
  Level test plan(s)
  Test specification(s): The work with the specification of the test groups, the test conditions, the
@@ -158,15 +158,15 @@ test cases, and the test procedures are highly iterative
  Test logs and journals
  Test reports
 
-9. Testing tasks (analysis, design, implementation, execution, evaluation,
+### 9. Testing tasks (analysis, design, implementation, execution, evaluation,
 reporting, and closure; all broken down into more detailed activities in
 an appropriate work break down structure)
 
-10. Environmental needs
-11. Responsibilities
-12. Staffing and training needs
-13. Schedule
-14. Risks and contingencies
+### 10. Environmental needs
+### 11. Responsibilities
+### 12. Staffing and training needs
+### 13. Schedule
+### 14. Risks and contingencies
 Test plan approvals
 The level test plan produced and maintained in this process is input to
 all the other detailed test processes. They all have the level test plan as their
