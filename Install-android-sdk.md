@@ -247,17 +247,17 @@ public class TestAppium {
 	}
 }
 
-XPATH IS STABLE
+# XPATH IS STABLE
  
 
-Install Chronium
+## Install Chronium
 https://paul.kinlan.me/installing-chrome-for-android-on-an-emulator/
 download 
 http://commondatastorage.googleapis.com/chromium-browser-continuous/index.html?prefix=Android/368885/
-adb install ChromePublic.apk
-adb install ContentShell.apk
+## adb install ChromePublic.apk
+## adb install ContentShell.apk
 
-Dung browser, khong dung app
+## Dung browser, khong dung app
 
 package appium.org;
 
@@ -303,19 +303,19 @@ public class TestBrowser {
 	}
 }
 
-Sample
+# Sample
 https://blog.codecentric.de/en/2014/05/android-ui-testing-appium/
  
 
-Download latest chrome driver: http://chromedriver.storage.googleapis.com/index.html?path=2.20/
+## Download latest chrome driver: http://chromedriver.storage.googleapis.com/index.html?path=2.20/
 
 Replace file chromedriver.exe in
 C:\Program Files (x86)\Appium\node_modules\appium\node_modules\appium-chromedriver\chromedriver\win
 
-error: Failed to start an Appium session, err was: Error: An error occurred (Original error: chrome not reachable
+## error: Failed to start an Appium session, err was: Error: An error occurred (Original error: chrome not reachable
 close node.exe
 install chrome app to Emulator device
-Cloud
+## Cloud
 http://www.slideshare.net/bitbar/appium-at-testdroid-cloud
 
 http://toolsqa.com/mobile-automation/appium/locate-element-using-uiautomatorviewer/
@@ -323,14 +323,14 @@ http://qaautomationworld.blogspot.com/2014/12/appium-setup-for-android-windows.h
 http://appium.io/slate/en/v1.1.0/?ruby#running-your-test-app-with-appium-(ios)
 https://university.utest.com/how-to-set-up-your-first-android-automation-project-with-appium/
 
-How to find appPackage and appActivity for apk file
+## How to find appPackage and appActivity for apk file
 http://toolsqa.com/mobile-automation/appium/how-to-find-apppackage-and-appactivity-for-apk-file/
 I hope you have gone through the tutorial of Lunching Amazon App and must notice the below statement:
 capabilities.setCapability(“appPackage”, “in.amazon.mShop.android.shopping”);
 capabilities.setCapability(“appActivity”, “com.amazon.mShop.home.HomeActivity”);
 While launching an application using Appium, it is required to have the appPackage and appActivity to set the Desired Capabilities. Earlier it used to be a long and tedious task to get these details from the apk file but now there are multiple easy ways to find this information. In this tutorial we will learn different ways to find the app package and app activity.
  
-How to find appPackage and appActivity for APK file?
+## How to find appPackage and appActivity for APK file?
 The best and the easiest way to find the appPackage and appActvity is from the Appium itself. Before that you need to start your Appium client, if you are not following through the complete tutorial, you will find the steps to install Appium Windows client here.
 1) Start the Appium client. Below mentioned window will display, Once you started the Appium client.
  
@@ -341,7 +341,7 @@ The best and the easiest way to find the appPackage and appActvity is from the A
 Notice, that Package and Launch Activity is populated with the information.
 Note: In case the correct information is not displayed in the Launch Activity field, click on the dropdown to look for the home.Home.Activity. Or if the information is not even there, try using the second way to find the information which is described below.
  
-Finding appPackage and appActivity from Command Line
+## Finding appPackage and appActivity from Command Line
 This is another handy way of getting the apk information but there are few prerequisite to it:
 •	Open the app on the device, for which appPackage and appActivity is required.
 •	Make sure that the devices is connected to the computer.
@@ -364,7 +364,7 @@ Note: Need to make sure that the WhatsApp application is opened on the device an
 Once you type the above command with the application opened on your computer, it will display the aapPackage and aapActivity. For WhatsAppaapPackage is com.whatsapp and the aapActivity is com.whatsapp.HomeActivity.
  
  
-Get the App info using APK Info app
+### Get the App info using APK Info app
 This one also a straight way to get the Apk information. There is an app available in the market called APK Info, which gives the complete information of the system and downloaded Apps installed on the device. To use this it is required to have the APK Info installed on the device.
 Steps to follow:
 Ii this example we will use SnapDeal app, which is an E-Commerce website in India.
@@ -387,4 +387,4 @@ I am sure out of three different ways of finding APK information, one would defi
 3.	 
 4.	Click on Launch Appium Node Server.
  
-Install Chrome on Emulator
+### Install Chrome on Emulator
