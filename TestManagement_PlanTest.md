@@ -65,33 +65,16 @@ that is the goal or purpose, for the testing assignment. Based on this the more
 detailed planning can take place.
 
 ### 2. Test item(s) (test object(s))
-Test level	Test basis	Coverage items
-Component testing	» Requirements
-» Detailed design
-» Code	» Statements
-» Decisions
-» Conditions
-Component integration
-testing	» Architectural design	» Internal interfaces
-» Individual parameters
-» Invariants
-System testing	 » Software requirements
-specification	» Requirements:
-- functional
-- nonfunctional
-System integration testing	 » Product design	» External interfaces
-» Individual parameters
-» Invariants
-Acceptance testing	» User requirements
-specification	» User manual
-» Requirements
-expressed as
-- use cases
-- business scenarios
-Static test	 » Documents the static
-test is based on	» Pages
-» Requirements
-» Test cases
+
+#### Test level **Component testing**
+#### Test basis
+* Requirements
+* Detailed design
+* Code
+#### Coverage items
+* Statements
+* Decisions
+* Conditions
 
 ### 3. Features to be tested( Test Conditions)
 
