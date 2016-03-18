@@ -67,10 +67,13 @@ detailed planning can take place.
 ### 2. Test item(s) (test object(s))
 
 #### Test level **Component testing**
+
 #### Test basis
+
 * Requirements
 * Detailed design
 * Code
+
 #### Coverage items
 * Statements
 * Decisions
