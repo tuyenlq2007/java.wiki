@@ -29,10 +29,15 @@ _no ambiguity in requirement_
 _code quality.._
 
 ### Reference:
-Requirement must be
-1.	Completeness
-2.	Unambiguity
-3.	Testable
+**Requirement must be**
+
+1. Completeness
+
+2. Unambiguity
+
+3. Testable
+
+
 ### Testing Techniques used for Static Testing
 #### Informal Review
 •	Not follow any process
