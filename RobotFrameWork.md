@@ -7,13 +7,11 @@ https://github.com/robotframework/robotframework/blob/master/INSTALL.rst
 
 ## Python installation
 
-On most UNIX-like systems such as Linux and OS X you have Python installed by default. If you are on Windows or otherwise need to install Python yourself, a good place to start is http://python.org. There you can download a suitable installer and get more information about the installation process and Python in general.
+python-2.7.11.msi
 
-Robot Framework 3.0 supports Python 2.6, 2.7, 3.3 and newer, but the plan is to drop Python 2.6 support in RF 3.1. If you need to use older versions, Robot Framework 2.5-2.8 support Python 2.5 and Robot Framework 2.0-2.1 support Python 2.3 and 2.4.
+install to C:\Python27
 
-On Windows it is recommended to install Python to all users and to run the installer as an administrator. Additionally, environment variable PYTHONCASEOK must not be set.
-
-After installing Python, you probably still want to configure PATH to make Python itself as well as the robot and rebotrunner scripts executable on the command line.
+Set env PATH = %PATH%;%SystemRoot%\system32;%JAVA_HOME%\bin;%ANDROID_HOME%\tools;%ANDROID_HOME%\platform-tools;%ANDROID_HOME%\platforms;C:\Python27;C:\Python27\Scripts
 
 Tip
 
