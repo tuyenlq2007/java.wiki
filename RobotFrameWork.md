@@ -19,6 +19,10 @@ Tip
 
 Latest Python Windows installers allow setting PATH as part of the installation. This is disabled by default, but Add python.exe to Path can be enabled on the Customize Python screen.
 
+## Upgrade pip
+
+python -m pip install --upgrade pip
+
 ## Installing pip for Python
 
 Starting from Python 2.7.9, the standard Windows installer by default installs and activates pip. Assuming you also have configured PATH and possibly set https_proxy, you can run pip install robotframework right after Python installation.
