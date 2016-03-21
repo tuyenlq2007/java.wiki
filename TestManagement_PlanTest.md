@@ -119,30 +119,53 @@ method is static test—the specific choice of static test type(s) depends
 on the criticality of the object.
  If the test object is executable software, the method is dynamic test.
 ### 6. Item pass/fail criteria (exit criteria including coverage criteria)
-Completion criteria for the test may be specified as follows:
+
+**Completion criteria for the test may be specified as follows:**
+
  Specified coverage has been achieved
+
  Specified number of failures found per test effort has been achieved
+
  No known serious faults
+
  The benefits of the system are bigger than known problems
-Examples of combinations of completion criteria for each of the test levels
-may be:
- Component testing
+
+**Examples of combinations of completion criteria for each of the test levels**
+**may be:**
+
+** Component testing**
+
  100% statement coverage
+
  95% decision coverage
+
  No known faults
- Integration testing (both for components and systems)
+
+** Integration testing (both for components and systems)**
+
  90% parameter coverage
+
  60% interface coverage
+
  No known faults
- System testing
+
+**System testing**
+
  90% requirement coverage
+
  100% equivalence class coverage for specific requirements
+
  No known failures of criticality 1 or 2
+
  Stable number of failures per test hour for more than 20
 test hours
- Acceptance testing
+
+**Acceptance testing**
+
  100% business procedure coverage
+
  No known failures of criticality 1
+
 ### 7. Suspension criteria and resumption requirements
 ### 8. Test deliverables (work products)
 Typical deliveries or work products from a test level are:
