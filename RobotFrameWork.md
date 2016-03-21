@@ -37,6 +37,10 @@ An alternative is executing the pip module using the selected Python version dir
 
 **pip install docutils**
 
+## Install Ride
+
+**pip install robotframework-ride**
+
 ## Executing Robot Framework
 
 **C:\Python34\QuickStartGuide-1.0\QuickStartGuide-1.0>robot QuickStart.rst**
