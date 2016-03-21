@@ -145,7 +145,7 @@ on the criticality of the object.
 **Examples of combinations of completion criteria for each of the test levels**
 **may be:**
 
-** Component testing**
+**Component testing**
 
  100% statement coverage
 
@@ -153,7 +153,7 @@ on the criticality of the object.
 
  No known faults
 
-** Integration testing (both for components and systems)**
+**Integration testing (both for components and systems)**
 
  90% parameter coverage
 
