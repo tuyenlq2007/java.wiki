@@ -24,9 +24,18 @@ Latest Python Windows installers allow setting PATH as part of the installation.
 Starting from Python 2.7.9, the standard Windows installer by default installs and activates pip. Assuming you also have configured PATH and possibly set https_proxy, you can run pip install robotframework right after Python installation.
 Outside Windows and with older Python versions you need to install pip yourself. You may be able to do it using system package managers like Apt or Yum on Linux, but you can always use the manual installation instructions found from the pipproject pages.
 
-If you have multiple Python versions with pip installed, the version that is used when the pip command is executed depends on which pip is first in the PATH. An alternative is executing the pip module using the selected Python version directly:
-python -m pip install robotframework
-python3 -m pip install robotframework
+If you have multiple Python versions with pip installed, the version that is used when the pip command is executed depends on which pip is first in the PATH.
+
+An alternative is executing the pip module using the selected Python version directly:
+
+**python -m pip install robotframework**
+
+**python3 -m pip install robotframework**
+
+
+## Installing Docutils -- Python Documentation Utilities
+
+**pip install docutils**
 
 ## Executing Robot Framework
 
