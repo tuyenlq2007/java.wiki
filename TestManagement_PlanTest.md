@@ -197,7 +197,9 @@ an appropriate work break down structure)
 ### 12. Staffing and training needs
 ### 13. Schedule
 ### 14. Risks and contingencies
-Test plan approvals
+
+**Test plan approvals**
+
 The level test plan produced and maintained in this process is input to
 all the other detailed test processes. They all have the level test plan as their
 reference point for information and decisions.
