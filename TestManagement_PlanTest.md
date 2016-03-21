@@ -105,19 +105,31 @@ There are many more—and just as many questions to be posed!
 
 ### 4. Features not to be tested
 ### 5. Approach (targets, techniques, templates
-The approach must at least cover:
+
+**The approach must at least cover:**
+
  The test methods and test techniques to use
+
  The structure of the test specification to be produced and used
+
  The tools to be used
+
  The interface with configuration management
+
  Measurements to collect
+
  Important constraints, such as availability or “fixed” deadline
-for the testing we are planning for.
-First of all, the test object determines the method:
+
+**for the testing we are planning for.**
+
+**First of all, the test object determines the method:**
+
  If the test object is something that can be read or looked at, the
 method is static test—the specific choice of static test type(s) depends
 on the criticality of the object.
+
  If the test object is executable software, the method is dynamic test.
+
 ### 6. Item pass/fail criteria (exit criteria including coverage criteria)
 
 **Completion criteria for the test may be specified as follows:**
