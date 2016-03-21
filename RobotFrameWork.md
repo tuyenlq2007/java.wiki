@@ -39,6 +39,8 @@ An alternative is executing the pip module using the selected Python version dir
 
 ## Executing Robot Framework
 
+**C:\Python34\QuickStartGuide-1.0\QuickStartGuide-1.0>robot QuickStart.rst**
+
 https://github.com/robotframework/QuickStartGuide/blob/master/QuickStart.rst
 
 https://github.com/robotframework/QuickStartGuide/releases
