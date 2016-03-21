@@ -254,11 +254,19 @@ run eclipse
 `import org.openqa.selenium.WebElement;`
 
 `public class Basic {`
+
 	`public static void main(final String[] args) throws Exception {`
+
 		`final WebDriver driver = new SelendroidDriver(new SelendroidCapabilities(`
+
 				`"io.selendroid.testapp:0.10.0"));`
+
 		`final WebElement textField = driver.findElement(By.id("my_text_field"));`
+
 		`textField.sendKeys("Tuyen");`
+
+***
+
 		`driver.quit();`
 	`}`
 `}`
@@ -317,17 +325,22 @@ All I had to do was add "%SystemRoot%\system32" for Path underneath my system va
 `package appium.org;`
 
 `//used to verify if URL is malformed`
+
 `import io.appium.java_client.android.AndroidDriver;`
 
 `import java.net.MalformedURLException;`
+
 `//library used to create URL for the Appium server`
+
 `import java.net.URL;`
 
 `import org.openqa.selenium.remote.DesiredCapabilities;`
 
 
 `public class TestAppium {`
+
 	`private static AndroidDriver driver;`
+
 	`public static void main(final String[] args) throws MalformedURLException {`
 	 
 		 
@@ -336,6 +349,7 @@ All I had to do was add "%SystemRoot%\system32" for Path underneath my system va
 		`capabilities.setCapability("deviceName", "SampleTest");`
 		
 		`// constructor to initialize driver object`
+
 		`driver = new AndroidDriver(new URL("http://127.0.0.1:4723/wd/hub"), capabilities);`
 		
 		
@@ -367,31 +381,42 @@ http://commondatastorage.googleapis.com/chromium-browser-continuous/index.html?p
 `import io.appium.java_client.android.AndroidDriver;`
 
 `import java.net.MalformedURLException;`
+
 `import java.net.URL;`
 
 `import org.openqa.selenium.remote.CapabilityType;`
+
 `import org.openqa.selenium.remote.DesiredCapabilities;`
 
 `public class TestBrowser {`
+
 	`private static AndroidDriver driver;`
+
 	`public static void main(final String[] args) throws MalformedURLException {`
 		 	 
 		 
 		 `DesiredCapabilities capabilities = new DesiredCapabilities();`
 
 		`//Name of mobile web browser to automate. Should be an empty string if automating an app instead.`
+
 		`//capabilities.setCapability(CapabilityType.BROWSER_NAME, "BROWSER");		 `
+
 		 `capabilities.setCapability(CapabilityType.BROWSER_NAME, "Browser");`
 
 		`//which mobile OS to use: Android, iOS or FirefoxOS`
+
 		`capabilities.setCapability("platformName", "Android");`
 
 		`//Mobile OS version – in this case 4.4 since my device is running Android 4.4.2`
+
 		`//capabilities.setCapability(CapabilityType.VERSION, "4.4");`
+
 		`capabilities.setCapability(CapabilityType.VERSION, "4.2");`
 
 		`//device name – since this is an actual device name is found using ADB`
+
 		`//capabilities.setCapability("deviceName", "111bd508");`
+
 		`capabilities.setCapability("deviceName", "SampleTest");`
 
 	
@@ -412,6 +437,7 @@ https://blog.codecentric.de/en/2014/05/android-ui-testing-appium/
  
 
 ## Download latest chrome driver: 
+
 http://chromedriver.storage.googleapis.com/index.html?path=2.20/
 
 Replace file chromedriver.exe in
