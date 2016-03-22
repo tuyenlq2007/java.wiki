@@ -64,7 +64,7 @@ pybot quickstart.html
 
 ## Sample TestCase
 
-quickstart.rst
+###quickstart.rst
 
 
 Test cases
@@ -85,15 +85,64 @@ Robot Framework test cases are created using a simple tabular syntax. For exampl
                Test Case                                Action                  Argument        Argument
    =====================================  =================================  ==============  ==============
    User can create an account and log in  Create Valid User                  fred            P4ssw0rd
-   \                                      Attempt to Login with Credentials  fred            P4ssw0rd
-   \                                      Status Should Be                   Logged In       \
-   \                                      \                                  \               \
-   User cannot log in with bad password   Create Valid User                  betty           P4ssw0rd
-   \                                      Attempt to Login with Credentials  betty           wrong
-   \                                      Status Should Be                   Access Denied   \    
    =====================================  =================================  ==============  ==============
 
+Library keywords
+----------------
+.. table:: 
+   :class: example
 
+   ===============  ========================
+       Setting                Value
+   ===============  ========================
+   Library          OperatingSystem
+   Library          testlibs/LoginLibrary.py
+   ===============  ========================
+   
+User-defined keywords
+---------------------
+
+One of the most powerful features of Robot Framework is the ability to
+easily create new higher-level keywords from other keywords. The
+syntax for creating these so called *user-defined keywords*, or *user
+keywords* for short, is similar to the syntax that is used for
+creating test cases. All the higher-level keywords needed in previous
+test cases are created in the *keyword table* below.
+
+.. table:: 
+   :class: example
+
+   ===============================================  =================================  ==============================  ================
+                   Keyword                                         Action                          Argument                Argument
+   ===============================================  =================================  ==============================  ================
+   Create valid user                                [Arguments]                        ${username}                     ${password}
+   \                                                Create user                        ${username}                     ${password}
+   \                                                Status should be                   SUCCESS                         \
+   \                                                \                                  \                               \
+   ===============================================  =================================  ==============================  ================
+
+
+###C:\Python27\quickstart\testlibs\LoginLibrary.py
+
+`import os`
+`import sys`
+`import subprocess`
+
+
+`class LoginLibrary:`
+
+    `def __init__(self):`
+        `self._sut_path = os.path.join(os.path.dirname(__file__),`
+                                      `'..', 'sut', 'login.py')`
+        `self._status = ''`
+
+    `def create_user(self, username, password):`
+        `self._status = 'SUCCESS'`
+
+    `def status_should_be(self, expected_status):`
+        `if expected_status != self._status:`
+            `raise AssertionError("Expected status to be '%s' but was '%s'"`
+                                  `% (expected_status, self._status))`
 
 ## Executing Robot Framework
 
