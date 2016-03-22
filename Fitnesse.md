@@ -76,6 +76,45 @@ http://fitnesse.org/FitNesse.UserGuide.WritingAcceptanceTests.SliM
 `|!-FlagCloseBrowser-!|closeStore?|`
 `|true                |yes        |`
 
+## com.elbowspace.fitnesse.slim.page
+### FixtureSubmitRentalApplication.java
+
+`package com.elbowspace.fitnesse.slim.page;`
+
+`import com.fitnesse.core.selenium.page.RentalApplicationPage;`
+
+`//Script table`
+`public class FixtureSubmitRentalApplication {`
+	`final RentalApplicationPage rentAppPage;`
+	`public FixtureSubmitRentalApplication() {`
+		`rentAppPage = new RentalApplicationPage();`
+	`}`
+
+	`public boolean fillPersonalInfor(final String eMail, final String state) {`
+		`//final RentalApplicationPage rentAppPage = new RentalApplicationPage();`
+		`rentAppPage.fillPersonalInformation(eMail, state);`
+		`try {`
+			`return eMail.equals(rentAppPage.getEmail())`
+					`&& state.equals(rentAppPage.getSate());`
+		`} finally {`
+			`//SeleniumSession.getInstance().closeWebdriver();`
+		`}`
+
+	`}`
+
+	`public String getEmail() {`
+`//		return System.getProperty("user.dir")`
+`//				+ File.separator + "properties" + File.separator ;`
+		`return rentAppPage.getEmail();`
+	`}`
+
+	`public String getState() {`
+		`return rentAppPage.getSate();`
+	`}`
+	
+`}`
+
+
 
 #TestBatchSql
  
