@@ -43,6 +43,14 @@ An alternative is executing the pip module using the selected Python version dir
 
 **pip install robotframework-ride**
 
+### Install wxPython
+
+On Windows you can download an appropriate installer from wxPython download page. For more information about the installation see http://wxpython.org pages in general.
+
+## Executing Ride
+
+After a successful installation RIDE can be started from the command line by running ride.py. 
+
 ## Executing Robot Framework
 
 **C:\Python34\QuickStartGuide-1.0\QuickStartGuide-1.0>robot QuickStart.rst**
