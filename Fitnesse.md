@@ -132,3 +132,76 @@ http://fitnesse.org/FitNesse.UserGuide.WritingAcceptanceTests.SliM
 `|employee number      |first name|last name|hire date  |`
 `|1429                 |Bob       |Martin   |10-Oct-1974|`
 
+
+## com.elbowspace.fitnesse.slim.batch
+
+### EmployeesHired.java
+`package com.elbowspace.fitnesse.slim.batch;`
+
+`import java.sql.*;`
+`import java.util.ArrayList;`
+`import java.util.Arrays;`
+`import java.util.List;`
+
+`//QueryTable`
+`public class EmployeesHired {`
+	`private final String sqlquery;`
+
+	`public EmployeesHired(final String sqlquery) {`
+		`this.sqlquery = sqlquery;`
+	`}`
+
+	`public void table(final List<List<String>> table) {`
+		`// optional function`
+	`}`
+
+	`public List<List<List<String>>> query() throws ClassNotFoundException,`
+			`SQLException {`
+		`final List<List<List<String>>> el;`
+		`el = new ArrayList<List<List<String>>>();`
+		`/*`
+		 `* el.add(new ArrayList(Arrays.asList( Arrays.asList("employee number",`
+		 `* "1429"), Arrays.asList("first name", "Bob"),`
+		 `* Arrays.asList("last name", "Martin"), Arrays.asList("hire date",`
+		 `* "10-Oct-1974")))); //2nd row el.add(new ArrayList(Arrays.asList(`
+		 `* Arrays.asList("employee number", "8832"), Arrays.asList("first name",`
+		 `* "James"), Arrays.asList("last name", "Grenning"),`
+		 `* Arrays.asList("hire date", "15-Dec-1979"))));`
+		 `*/`
+
+		`Class.forName("org.h2.Driver");`
+		`Connection conn = DriverManager.getConnection("jdbc:h2:~/test", "sa",`
+				`"");`
+		`// add application code here`
+		`Statement stat = conn.createStatement();`
+		`ResultSet rs;`
+		`// rs = stat.executeQuery("select * from test_table1");`
+		`rs = stat.executeQuery(sqlquery);`
+		`while (rs.next()) {`
+			`el.add(new ArrayList(Arrays.asList(`
+					`Arrays.asList("employee number", "1429"),`
+					`Arrays.asList("first name", rs.getString("col2")),`
+					`Arrays.asList("last name", rs.getString("col3")),`
+					`Arrays.asList("hire date", "10-Oct-1974"))));`
+
+			`// System.out.println(rs.getString("col2"));`
+			`// System.out.println(rs.getString("col3"));`
+		`}`
+		`stat.close();`
+		`conn.close();`
+
+		`return el;`
+
+		`/*`
+		 `* return asList( // table level asList( // row level`
+		 `* asList("company number", "4808147"), // cell column name, value`
+		 `* asList("employee number", "1429"), asList("first name", "Bob"),`
+		 `* asList("last name", "Martin"), asList("hire date", "10-Oct-1974") ),`
+		 `* asList( asList("company number", "5123122"),`
+		 `* asList("employee number", "8832"), asList("first name", "James"),`
+		 `* asList("last name", "Grenning"), asList("hire date", "15-Dec-1979") )`
+		 `* );`
+		 `*/`
+	`}`
+
+`}`
