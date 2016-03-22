@@ -59,8 +59,54 @@ This Quick Start Guide also acts as an executable demo. To run it, open a comman
 
 pybot quickstart.html
 
+**pybot quickstart.rst**
+
+
+## Sample TestCase
+quickstart.rst
+
+Test cases
+==========
+
+First test cases
+----------------
+
+Robot Framework test cases are created using a simple tabular syntax. For example the following table has two tests:
+
+   * User can create an account and log in
+   * User cannot log in with bad password
+
+.. table:: 
+   :class: example
+
+   =====================================  =================================  ==============  ==============
+
+               Test Case                                Action                  Argument        Argument
+
+   =====================================  =================================  ==============  ==============
+
+   User can create an account and log in  Create Valid User                  fred            P4ssw0rd
+
+   \                                      Attempt to Login with Credentials  fred            P4ssw0rd
+
+   \                                      Status Should Be                   Logged In       \
+
+   \                                      \                                  \               \
+
+   User cannot log in with bad password   Create Valid User                  betty           P4ssw0rd
+
+   \                                      Attempt to Login with Credentials  betty           wrong
+
+   \                                      Status Should Be                   Access Denied   \    
+
+   =====================================  =================================  ==============  ==============
+
+
+***
+
 
 ## Executing Robot Framework
+
 
 **C:\Python34\QuickStartGuide-1.0\QuickStartGuide-1.0>robot QuickStart.rst**
 
