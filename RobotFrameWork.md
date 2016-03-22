@@ -67,59 +67,59 @@ pybot quickstart.html
 ###quickstart.rst
 
 
-Test cases
-==========
+`Test cases`
+`==========`
 
-First test cases
-----------------
+`First test cases`
+`----------------`
 
-Robot Framework test cases are created using a simple tabular syntax. For example the following table has two tests:
+`Robot Framework test cases are created using a simple tabular syntax. For example the following table has two tests:`
 
-   * User can create an account and log in
-   * User cannot log in with bad password
+   `* User can create an account and log in`
+   `* User cannot log in with bad password`
 
-.. table:: 
-   :class: example
+`.. table:: `
+   `:class: example`
 
-   =====================================  =================================  ==============  ==============
-               Test Case                                Action                  Argument        Argument
-   =====================================  =================================  ==============  ==============
-   User can create an account and log in  Create Valid User                  fred            P4ssw0rd
-   =====================================  =================================  ==============  ==============
+   `=====================================  =================================  ==============  ==============`
+               `Test Case                                Action                  Argument        Argument`
+   `=====================================  =================================  ==============  ==============`
+   `User can create an account and log in  Create Valid User                  fred            P4ssw0rd`
+   `=====================================  =================================  ==============  ==============`
 
-Library keywords
-----------------
-.. table:: 
-   :class: example
+`Library keywords`
+`----------------`
+`.. table:: `
+   `:class: example`
 
-   ===============  ========================
-       Setting                Value
-   ===============  ========================
-   Library          OperatingSystem
-   Library          testlibs/LoginLibrary.py
-   ===============  ========================
+   `===============  ========================`
+       `Setting                Value`
+   `===============  ========================`
+   `Library          OperatingSystem`
+   `Library          testlibs/LoginLibrary.py`
+   `===============  ========================`
    
-User-defined keywords
----------------------
+`User-defined keywords`
+`---------------------`
 
-One of the most powerful features of Robot Framework is the ability to
-easily create new higher-level keywords from other keywords. The
-syntax for creating these so called *user-defined keywords*, or *user
-keywords* for short, is similar to the syntax that is used for
-creating test cases. All the higher-level keywords needed in previous
-test cases are created in the *keyword table* below.
+`One of the most powerful features of Robot Framework is the ability to`
+`easily create new higher-level keywords from other keywords. The`
+`syntax for creating these so called *user-defined keywords*, or *user`
+`keywords* for short, is similar to the syntax that is used for`
+`creating test cases. All the higher-level keywords needed in previous`
+`test cases are created in the *keyword table* below.`
 
-.. table:: 
-   :class: example
+`.. table:: `
+   `:class: example`
 
-   ===============================================  =================================  ==============================  ================
-                   Keyword                                         Action                          Argument                Argument
-   ===============================================  =================================  ==============================  ================
-   Create valid user                                [Arguments]                        ${username}                     ${password}
-   \                                                Create user                        ${username}                     ${password}
-   \                                                Status should be                   SUCCESS                         \
-   \                                                \                                  \                               \
-   ===============================================  =================================  ==============================  ================
+   `===============================================  =================================  ==============================  ================`
+                   `Keyword                                         Action                          Argument                Argument`
+   `===============================================  =================================  ==============================  ================`
+   `Create valid user                                [Arguments]                        ${username}                     ${password}`
+   `\                                                Create user                        ${username}                     ${password}`
+   `\                                                Status should be                   SUCCESS                         \`
+   `\                                                \                                  \                               \`
+   `===============================================  =================================  ==============================  ================`
 
 
 ###C:\Python27\quickstart\testlibs\LoginLibrary.py
