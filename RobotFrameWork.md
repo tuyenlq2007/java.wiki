@@ -51,6 +51,15 @@ On Windows you can download an appropriate installer from wxPython download page
 
 After a successful installation RIDE can be started from the command line by running ride.py. 
 
+## Executing Quick Start Testcase
+
+https://robotframework.googlecode.com/svn/trunk/doc/quickstart/quickstart.html#id8
+
+This Quick Start Guide also acts as an executable demo. To run it, open a command shell, cd to the directory where this file is, and type the following command at the command line:
+
+pybot quickstart.html
+
+
 ## Executing Robot Framework
 
 **C:\Python34\QuickStartGuide-1.0\QuickStartGuide-1.0>robot QuickStart.rst**
