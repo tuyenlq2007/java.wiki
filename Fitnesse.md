@@ -41,3 +41,55 @@ http://fitnesse.org/FitNesse.UserGuide.WritingAcceptanceTests.SliM
 `|0             |no         |0                      |`
 
  
+
+# TestOnlineRentalApplication
+ 
+`!define TEST_SYSTEM {slim}`
+`!path FitNesseRoot\bin\*jar`
+`!path FitNesseRoot\lib\*jar`
+
+`|import                                               |`
+`|com.elbowspace.fitnesse.slim.page                    |`
+`|com.elbowspace.finesse.setup                         |`
+`|com.fitnesse.core.selenium.api.SeleniumSession       |`
+`|com.fitnesse.core.selenium.page.RentalApplicationPage|`
+`|org.openqa.selenium.By                               |`
+`|org.openqa.selenium.WebDriver                        |`
+
+
+`|script|!-FixtureSetUp-!|`
+`|cleanLog               |`
+`|setUpLog               |`
+
+
+`|script           |!-FixtureSubmitRentalApplication-!  |`
+`|fillPersonalInfor|!-tuyen.lq@cosatech-vn.com-!||Hawaii|`
+`|show             |getEmail                            |`
+`|show             |getState                            |`
+
+
+`|!-Query:FixtureSelectRentalApplication-!|`
+`|EMAIL                          |STATE   |`
+`|!-tuyen.lq@cosatech-vn.com-!   |Hawaii  |`
+
+`|!-FixtureShouldCloseBrowser-!   |`
+`|!-FlagCloseBrowser-!|closeStore?|`
+`|true                |yes        |`
+
+
+#TestBatchSql
+ 
+`!define TEST_SYSTEM {slim}`
+`!path FitNesseRoot\bin\*jar`
+`|import                            |`
+`|com.elbowspace.fitnesse.slim.batch|`
+
+
+
+`!define COLLAPSE_SETUP {true}`
+`!define COLLAPSE_TEARDOWN {true}`
+
+`|Query:employees hired|select * from test_table1       |`
+`|employee number      |first name|last name|hire date  |`
+`|1429                 |Bob       |Martin   |10-Oct-1974|`
+
