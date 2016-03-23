@@ -2,6 +2,7 @@
 ***
 
 # Test Quality of Requirements (Static testing)
+
 ### There are 2 kinds of requirement:
 #### Functional requirement:
 #####	what the machine should do:
@@ -49,14 +50,11 @@ o	Requirement Spec
 #### Inspection
 •	Following checklist
  
-# Risk Estimation
-## Project Risks estimation:
-See kinds of risks in https://en.wikipedia.org/wiki/Risk-based_testing
-## Test Risks Estimation
-TST-058-Testing Risks (E)
 
 # Test Strategy
+
 ## Test plan identifier
+
 ### 1. Introduction (scope, risks, and objectives)
 
 Early planning has a number of advantages. It provides, for example, time
@@ -109,7 +107,8 @@ member level is set to Gold.
 There are many more—and just as many questions to be posed!
 
 ### 4. Features not to be tested
-### 5. Approach (targets, techniques, templates
+
+### 5. Approach (targets, test type, techniques, templates)
 
 **The approach must at least cover:**
 
@@ -184,33 +183,74 @@ test hours
  No known failures of criticality 1
 
 ### 7. Suspension criteria and resumption requirements
+
 ### 8. Test deliverables (work products)
 Typical deliveries or work products from a test level are:
+
  Level test plan(s)
+
  Test specification(s): The work with the specification of the test groups, the test conditions, the
 test cases, and the test procedures are highly iterative
+
  Test environment(s)
+
  Test logs and journals
+
  Test reports
 
 ### 9. Testing tasks (analysis, design, implementation, execution, evaluation,
 reporting, and closure; all broken down into more detailed activities in
 an appropriate work break down structure)
 
-### 10. Environmental needs
-### 11. Responsibilities
-### 12. Staffing and training needs
-### 13. Schedule
-### 14. Risks and contingencies
+#### 9.1 Scoping the Test Effort
 
-**Test plan approvals**
+We have three mutually dependent parameters that we as testers need to
+balance. In fact, for everything we do, we need to balance these parameters,
+but here we’ll look at them from a tester’s view point.
+The parameters are:
+
+* Time: The available calendar time
+* Resources: The available people and tools
+* Quality: The quality of the testing
+
+####  9.2 Work Breakdown Structure
+
+
+### 10. Environmental needs
+
+####  11 Defining Test Roles
+
+### 11.1 Responsibilities
+
+#### 11.2 Staffing and training needs (Resource Selection)
+
+### 12. Risks and contingencies
+
+#### 12.1  Risk Estimation
+
+##### 12.1.1 Project Risks estimation:
+
+See kinds of risks in https://en.wikipedia.org/wiki/Risk-based_testing
+
+##### 12.1.2 Test Risks Estimation
+
+TST-058-Testing Risks (E)
+
+### 13 Test Schedule
+
+#### 13.1 Producing the Schedule
+
+Risk analysis may be used to prioritize the
+testing for the scheduling: the higher the risk, the more time for testing and
+the earlier the scheduled start of the testing task
+
+
+
+## Test plan approvals
 
 The level test plan produced and maintained in this process is input to
 all the other detailed test processes. They all have the level test plan as their
 reference point for information and decisions.
 
-## Test Types
-## Resource Selection
-## Test Schedule
+
 ## Project Management Plan
-***
