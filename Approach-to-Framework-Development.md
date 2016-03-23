@@ -1,0 +1,1 @@
+https://www.thoughtworks.com/insights/blog/guide-test-automation
