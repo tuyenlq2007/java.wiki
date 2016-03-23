@@ -53,7 +53,7 @@ o	Requirement Spec
 
 # Test Strategy
 
-## Test plan identifier
+## I. Test plan identifier
 
 ### 1. Introduction (scope, risks, and objectives)
 
@@ -246,11 +246,34 @@ the earlier the scheduled start of the testing task
 
 
 
-## Test plan approvals
+## II. Test plan approvals
 
 The level test plan produced and maintained in this process is input to
 all the other detailed test processes. They all have the level test plan as their
 reference point for information and decisions.
 
 
-## Project Management Plan
+## III. Project Management Plan
+
+
+## IV. Test plan Control
+
+### 1. Activities in Test Control
+
+Measurements are collected in the test monitoring activities for all the
+detailed activities in the test processes, and these measurements are analyzed
+to understand and follow the actual progress of the planned test activities and
+the resulting coverage
+
+
+### 2. Metrics for Test Planning and Control
+
+ Number of tasks commenced over time
+
+ Task completion percentage over time
+
+ Number of tasks completed over time
+
+ Time spent on each task over time
+
+
