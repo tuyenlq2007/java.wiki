@@ -312,17 +312,24 @@ We can use the approximated formula to derive:
 
 **S = (Vp – Vo) / 5 (the standard deviation)**
 
-For the 5% interval the formulas are:
+**For the 5% interval the formulas are:**
 
-5%: Vm – 2S 95%: Vm + 2S
+**5%: Vm – 2S 95%: Vm + 2S**
 
 `Let us say that for a testing task we have reckoned:`
+
 `Vo = 70 hours Vs = 80 hours Vp = 110 hours`
+
 `We calculate:`
+
 `Vm = (Vo + 3*Vs + Vp)/5 = (70 + 3*80 + 110)/5 = 84`
+
 `S = (Vp – Vo)/5 = (110 – 70)/5 = 8`
+
 `The upper value in the 95% interval = 84 + 2 * 8 = 100`
+
 `Therefore if we want to be 95% sure that we’ll finish in time our estimate for`
+
 `the given task should be 100 hours.`
 
 
