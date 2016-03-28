@@ -51,7 +51,6 @@ o	Requirement Spec
 •	Following checklist
  
 
-# Test Strategy
 
 ## I. Test plan identifier
 
