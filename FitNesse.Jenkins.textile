@@ -1,9 +1,9 @@
-FreeStyleProject
+bq. FreeStyleProject
 
-Target Page: FrontPage.SuitVerifyOrder
+bq. Target Page: FrontPage.SuitVerifyOrder
 
-	
-Path to fitnesse xml results file: FrontPage.SuitVerifyOrder.xml
+bq. 	
+bq. Path to fitnesse xml results file: FrontPage.SuitVerifyOrder.xml
 
 
-Post-build Actions: **/*.xml
+bq. Post-build Actions: **/*.xml
