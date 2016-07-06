@@ -1,0 +1,9 @@
+Using tags to select which tests to run.
+On Properties of every testcases set tag
+
+The easiest way to execute tagged tests is to search for the tags as described in the previous section. Sometimes, though, you'd like to execute the tests via a RESTful service, or from the command line (see ControllingFitNesseFromTheCommandLine).
+You can execute the tests that match a tag (or comma separated list of tags) by using the runTestsMatchingAnyTag query parameter with a suite url like this:
+http://<host>:<port>/<suite path and test name>?responder=suite&runTestsMatchingAnyTag=smoke,critical
+http://localhost:8090/FrontPage.SuitVerifyOrder?responder=suite&runTestsMatchingAnyTag=cancel
+
+
