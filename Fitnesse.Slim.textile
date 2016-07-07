@@ -90,7 +90,7 @@ public class FixtureSelectDb {
 
 
 
-package com.cboe.db;
+package com.db;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -165,14 +165,14 @@ public class H2FileDatabaseExample {
 	
 	
 	
-package com.cboe.dofixture;
+package com.dofixture;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import com.cboe.setup.SetUpInfo;
+import com.setup.SetUpInfo;
 
 //Query Table
 public class SelectTestCase {
@@ -213,9 +213,9 @@ public class SelectTestCase {
 
 
 
-package com.cboe.dofixture;
+package com.dofixture;
 
-import com.cboe.setup.SetUpInfo;
+import com.setup.SetUpInfo;
 
 public class TestSuitOrder {
 	private final SetUpInfo setUp = new SetUpInfo();
@@ -252,7 +252,7 @@ public class TestSuitOrder {
 
 
 
-package com.cboe.logs;
+package com.logs;
 
 /**
  * Contains event type definition
@@ -273,7 +273,7 @@ public enum EventType {
 
 
 
-package com.cboe.logs;
+package com.logs;
 
 
 /**
@@ -293,7 +293,7 @@ public interface ILogger {
 
 
 
-package com.cboe.logs;
+package com.logs;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -359,7 +359,7 @@ public class Log implements ILogger {
 
 
 
-package com.cboe.page;
+package com.page;
 
 public enum EnumColsRentalApplication {
 
@@ -398,9 +398,9 @@ public enum EnumColsRentalApplication {
 
 
 
-package com.cboe.page;
+package com.page;
 
-import com.cboe.selenium.page.SinglePage;
+import com.selenium.page.SinglePage;
 
 public class FixtureFillPage {
 	final SinglePage appPage;
@@ -449,7 +449,7 @@ public class FixtureFillPage {
 
 
 
-package com.cboe.page;
+package com.page;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -546,14 +546,14 @@ public class FixtureSelectDb {
 
 
 
-package com.cboe.page;
+package com.page;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import com.cboe.selenium.page.RentalApplicationPage;
-import com.cboe.slim.api.FixtureColumn;
+import com.selenium.page.RentalApplicationPage;
+import com.slim.api.FixtureColumn;
 
 //Query Table
 public class FixtureSelectRentalApplication {
@@ -590,7 +590,7 @@ public class FixtureSelectRentalApplication {
 
 
 
-package com.cboe.selenium.api;
+package com.selenium.api;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -601,8 +601,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ByIdOrName;
 import org.utils.ContextualProperties;
 
-import com.cboe.logs.ILogger;
-import com.cboe.logs.Log;
+import com.logs.ILogger;
+import com.logs.Log;
 
 public abstract class PageApi {
 	protected final PageDriver m_page;
@@ -729,7 +729,7 @@ public abstract class PageApi {
 
 
 
-package com.cboe.selenium.api;
+package com.selenium.api;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -773,13 +773,13 @@ public class PageDriver {
 
 
 
-package com.cboe.selenium.api;
+package com.selenium.api;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
-import com.cboe.setup.SetUpInfo;
+import com.setup.SetUpInfo;
 
 public class SeleniumSession {
 	// create an object of SingleObject
@@ -830,9 +830,9 @@ public class SeleniumSession {
 
 
 
-package com.cboe.selenium.page;
+package com.selenium.page;
 
-import com.cboe.selenium.api.PageApi;
+import com.selenium.api.PageApi;
 
 public class RentalApplicationPage extends PageApi {
 	final String EMAIL = "rental.email.field.name";
@@ -876,14 +876,14 @@ public class RentalApplicationPage extends PageApi {
 
 
 
-package com.cboe.selenium.page;
+package com.selenium.page;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.Select;
 
-import com.cboe.selenium.api.PageApi;
-import com.cboe.selenium.api.SeleniumSession;
-import com.cboe.setup.SetUpInfo;
+import com.selenium.api.PageApi;
+import com.selenium.api.SeleniumSession;
+import com.setup.SetUpInfo;
 
 public class SinglePage extends PageApi {
 		final WebDriver driver = SeleniumSession.getInstance().getDriver();		
@@ -936,7 +936,7 @@ public class SinglePage extends PageApi {
 
 
 
-package com.cboe.setup;
+package com.setup;
 
 
 
@@ -979,7 +979,7 @@ public class FillSetUpInfo {
 
 
 
-package com.cboe.setup;
+package com.setup;
 
 import org.setup.SetUp;
 
@@ -1011,7 +1011,7 @@ public class FixtureSetUp {
 
 
 
-package com.cboe.setup;
+package com.setup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -1089,7 +1089,7 @@ public class SetUpInfo {
 
 
 
-package com.cboe.slim.api;
+package com.slim.api;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -1287,8 +1287,8 @@ SuiteSetUp
 !path FitNesseRoot\lib\*jar
 
 |import        |
-|com.cboe.setup|
-|com.cboe.page |
+|com.setup|
+|com.page |
 
 
 |script      |!-FillSetUpInfo-!                                 |
@@ -1314,7 +1314,7 @@ TestVerifyCancelOrder
 !path FitNesseRoot\bin\*jar
 !path FitNesseRoot\lib\*jar
 |import       |
-|com.cboe.page|
+|com.page|
 
 |script    |!-FixtureFillPage-!                           |
 |setWebText|!-rental.email.field.name-!||!-tuyenlq@yahoo-!|
@@ -1353,7 +1353,7 @@ SuiteTearDown
 !path FitNesseRoot\lib\*jar
 
 |import       |
-|com.cboe.page|
+|com.page|
 
 |script|!-FixtureFillPage-!|
 |closePage                 |
