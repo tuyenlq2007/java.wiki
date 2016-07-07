@@ -1,0 +1,1359 @@
+package com.page;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+//Query Table
+public class FixtureSelectDb {
+	private final List<List<List<String>>> getDB;
+	private static final String DB_DRIVER = "org.h2.Driver";
+	private static final String DB_CONNECTION = "jdbc:h2:tcp://localhost/~/test";
+	private static final String DB_USER = "sa";
+	private static final String DB_PASSWORD = "";
+
+	public FixtureSelectDb(String sql) throws SQLException {
+		getDB = new ArrayList<List<List<String>>>();
+		// first row
+		// getDB.add(Arrays.asList(Arrays.asList("Name", "tuyenlq")));
+		 Connection connection = getDBConnection();
+	        Statement stmt = null;
+	        try {
+	            connection.setAutoCommit(false);
+	            stmt = connection.createStatement();            
+	            ResultSet rs = stmt.executeQuery(sql);	            
+	            while (rs.next()) {
+	            	
+	            	switch ((sql.split(",")).length) {
+	            	case 1:  //System.out.println(rs.getString("name"));
+	            		getDB.add(Arrays.asList(Arrays.asList("Col1", rs.getString(1))));;
+                    break;
+	            	case 2:  //System.out.println(rs.getString("name"));
+	            		getDB.add(Arrays.asList(Arrays.asList("Col1", rs.getString(1)), Arrays.asList("Col2", rs.getString(2))));;
+                    break;
+	            	}
+	            }
+	            stmt.close();
+	            connection.commit();
+	        } catch (SQLException e) {
+	            System.out.println("Exception Message " + e.getLocalizedMessage());
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        } finally {
+	            connection.close();
+	        }
+	}
+
+	public List<List<List<String>>> query() {
+		return getDB;
+		// return
+		// asList( // table level
+		// asList( // row level
+		// asList("company number", "4808147") // cell column name, value
+		// ),
+		// asList(
+		// asList("company number", "5123122")
+		// )
+		// );
+	}
+
+	// public static void main(String[] args) throws Exception {
+	// List<List<String>> a = new ArrayList<List<String>>();
+	// a.add(Arrays.asList("Name", "tuyenlq"));
+	//
+	// }
+	
+	  private static Connection getDBConnection() {
+	        Connection dbConnection = null;
+	        try {
+	            Class.forName(DB_DRIVER);
+	        } catch (ClassNotFoundException e) {
+	            System.out.println(e.getMessage());
+	        }
+	        try {
+	            dbConnection = DriverManager.getConnection(DB_CONNECTION, DB_USER,
+	                    DB_PASSWORD);
+	            return dbConnection;
+	        } catch (SQLException e) {
+	            System.out.println(e.getMessage());
+	        }
+	        return dbConnection;
+	    }
+}
+
+
+
+
+
+package com.cboe.db;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Properties;
+
+import org.h2.tools.DeleteDbFiles;
+
+public class H2FileDatabaseExample {
+	 private static final String DB_DRIVER = "org.h2.Driver";
+	    private static final String DB_CONNECTION = "jdbc:h2:tcp://localhost/~/test";
+	    private static final String DB_USER = "sa";
+	    private static final String DB_PASSWORD = "";
+
+	
+	    public static void main(String[] args) throws Exception {
+	        try {
+	            // delete the H2 database named 'test' in the user home directory
+	           // DeleteDbFiles.execute("~", "test", true);
+	        	selectStatement("SELECT * FROM TEST");
+	           // DeleteDbFiles.execute("~", "test", true);
+	           // insertWithPreparedStatement();
+
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	        }
+	    }
+
+	    // H2 SQL Statement Example
+	    private static void selectStatement(String sql) throws SQLException {
+	        Connection connection = getDBConnection();
+	        Statement stmt = null;
+	        try {
+	            connection.setAutoCommit(false);
+	            stmt = connection.createStatement();            
+	            ResultSet rs = stmt.executeQuery(sql);	            
+	            while (rs.next()) {
+	                System.out.println(rs.getString("name"));
+	            }
+	            stmt.close();
+	            connection.commit();
+	        } catch (SQLException e) {
+	            System.out.println("Exception Message " + e.getLocalizedMessage());
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        } finally {
+	            connection.close();
+	        }
+	    }
+
+	    private static Connection getDBConnection() {
+	        Connection dbConnection = null;
+	        try {
+	            Class.forName(DB_DRIVER);
+	        } catch (ClassNotFoundException e) {
+	            System.out.println(e.getMessage());
+	        }
+	        try {
+	            dbConnection = DriverManager.getConnection(DB_CONNECTION, DB_USER,
+	                    DB_PASSWORD);
+	            return dbConnection;
+	        } catch (SQLException e) {
+	            System.out.println(e.getMessage());
+	        }
+	        return dbConnection;
+	    }
+	}
+
+	
+	
+	
+package com.cboe.dofixture;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import com.cboe.setup.SetUpInfo;
+
+//Query Table
+public class SelectTestCase {
+	private final List<List<List<String>>> getDB;
+	private final SetUpInfo setUp = new SetUpInfo();
+	
+	public SelectTestCase() throws SQLException {
+		getDB = new ArrayList<List<List<String>>>();
+		List<String> arr = setUp.getTestSuit();
+	    // System.out.println(rs.getString("name"));
+		for (String a : arr) {
+		getDB.add(Arrays.asList(Arrays.asList("Name",a)));
+		}
+
+	}
+
+	public List<List<List<String>>> query() {
+		return getDB;
+		// return
+		// asList( // table level
+		// asList( // row level
+		// asList("company number", "4808147") // cell column name, value
+		// ),
+		// asList(
+		// asList("company number", "5123122")
+		// )
+		// );
+	}
+
+	// public static void main(String[] args) throws Exception {
+	// List<List<String>> a = new ArrayList<List<String>>();
+	// a.add(Arrays.asList("Name", "tuyenlq"));
+	//
+	// }
+
+}
+
+
+
+
+package com.cboe.dofixture;
+
+import com.cboe.setup.SetUpInfo;
+
+public class TestSuitOrder {
+	private final SetUpInfo setUp = new SetUpInfo();
+
+	public TestSuitOrder() {
+	}
+
+	public boolean setTestCaseYes(final String sValue) {
+		setUp.setTestCaseYes(sValue);
+		return true;
+
+	}
+
+	public boolean setTestCaseNo(final String sValue) {
+		setUp.setTestCaseNo(sValue);
+		return true;
+
+	}
+
+	public boolean setTestCase(final String sValue, final String yes) {
+		if (yes.equalsIgnoreCase("x")) {
+			setUp.setTestCaseNo(sValue);
+		} else {
+			setUp.setTestCaseYes(sValue);
+		}
+
+		return true;
+
+	}
+}
+
+
+
+
+
+
+package com.cboe.logs;
+
+/**
+ * Contains event type definition
+ *
+ * @author LQTuyen
+ * @version 1.1 - 29 Sep 2014
+ */
+public enum EventType {
+
+	/** */
+	SET_EMAIL,
+
+	/** */
+	SET_STATE
+
+}
+
+
+
+
+package com.cboe.logs;
+
+
+/**
+ * @author  LQTuyen
+ * @version 1.1 - 29 Sep 2014
+ */
+public interface ILogger {
+
+	/**
+	 * Write to log the event.
+	 *
+	 * @param event the event name
+	 */
+	void update(String event);
+}
+
+
+
+
+package com.cboe.logs;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Date;
+
+import org.apache.log4j.Logger;
+
+/**
+ * Class Log observer.
+ *
+ * @author LQTuyen
+ * @version 1.1 - 29 Sep 2014
+ */
+public class Log implements ILogger {
+	/**
+	 * Write the event to the log console.
+	 *
+	 * @param event
+	 *            the event name
+	 */
+	@Override
+	public void update(final String event) {
+
+		// first log
+		final Path file = Paths.get(System.getProperty("user.dir")
+				+ File.separator + "logs" + File.separator + "page" + ".log");
+
+		if (!(file.toFile()).exists()) {
+			try {
+				(file.toFile()).createNewFile();
+			} catch (final IOException e) { // TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+
+		PrintWriter outputStream = null;
+		try {
+			outputStream = new PrintWriter(
+					new FileWriter(file.toString(), true));
+			outputStream.println(new Date() + " : " + event);
+		} catch (final IOException e) { // TODO Auto-generated catch block
+			e.printStackTrace();
+		} finally {
+			if (outputStream != null) {
+				outputStream.close();
+			}
+		}
+
+		//2nd log
+		final Logger LOGGER = Logger.getLogger(Log.class);
+		LOGGER.info(new Date() + " : " + event);
+
+	}
+}
+
+
+
+
+
+
+
+package com.cboe.page;
+
+public enum EnumColsRentalApplication {
+
+	COL_EMAIL {
+
+		@Override
+		public String getString() {
+
+			return "EMAIL";
+
+		}
+	},
+
+	COL_STATE {
+
+		@Override
+		public String getString() {
+
+			return "STATE";
+
+		}
+
+	};
+
+	public abstract String getString();
+
+}
+
+
+
+
+
+
+
+
+
+
+
+package com.cboe.page;
+
+import com.cboe.selenium.page.SinglePage;
+
+public class FixtureFillPage {
+	final SinglePage appPage;
+
+	public FixtureFillPage() {
+		appPage = new SinglePage();
+	}
+
+	public boolean setWebText(final String objectName, final String sValue) {
+		appPage.setWebText(objectName, sValue);
+		return true;
+
+	}
+
+	public boolean slectDropDownByValue(final String objectName, final String sValue) {
+		appPage.slectDropDownByValue(objectName, sValue);
+		return true;
+
+	}
+	
+	public boolean selectOption(final String objectName) {
+		appPage.selectOption(objectName);
+		return true;
+
+	}
+	public boolean navigate(final String sValue) {
+		appPage.navigate(sValue);
+		return true;
+
+	}
+
+	public boolean closePage() {
+		appPage.closePage();
+		return true;
+
+	}
+
+/*	public String getEmail() {
+		return "tuyenlq2003";
+	}*/
+
+}
+
+
+
+
+
+
+package com.cboe.page;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+//Query Table
+public class FixtureSelectDb {
+	private final List<List<List<String>>> getDB;
+	private static final String DB_DRIVER = "org.h2.Driver";
+	private static final String DB_CONNECTION = "jdbc:h2:tcp://localhost/~/test";
+	private static final String DB_USER = "sa";
+	private static final String DB_PASSWORD = "";
+
+	public FixtureSelectDb(String sql) throws SQLException {
+		getDB = new ArrayList<List<List<String>>>();
+		// first row
+		// getDB.add(Arrays.asList(Arrays.asList("Name", "tuyenlq")));
+		 Connection connection = getDBConnection();
+	        Statement stmt = null;
+	        try {
+	            connection.setAutoCommit(false);
+	            stmt = connection.createStatement();            
+	            ResultSet rs = stmt.executeQuery(sql);	            
+	            while (rs.next()) {
+	            	
+	            	switch ((sql.split(",")).length) {
+	            	case 1:  //System.out.println(rs.getString("name"));
+	            		getDB.add(Arrays.asList(Arrays.asList("Col1", rs.getString(1))));;
+                    break;
+	            	case 2:  //System.out.println(rs.getString("name"));
+	            		getDB.add(Arrays.asList(Arrays.asList("Col1", rs.getString(1)), Arrays.asList("Col2", rs.getString(2))));;
+                    break;
+	            	}
+	            }
+	            stmt.close();
+	            connection.commit();
+	        } catch (SQLException e) {
+	            System.out.println("Exception Message " + e.getLocalizedMessage());
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        } finally {
+	            connection.close();
+	        }
+	}
+
+	public List<List<List<String>>> query() {
+		return getDB;
+		// return
+		// asList( // table level
+		// asList( // row level
+		// asList("company number", "4808147") // cell column name, value
+		// ),
+		// asList(
+		// asList("company number", "5123122")
+		// )
+		// );
+	}
+
+	// public static void main(String[] args) throws Exception {
+	// List<List<String>> a = new ArrayList<List<String>>();
+	// a.add(Arrays.asList("Name", "tuyenlq"));
+	//
+	// }
+	
+	  private static Connection getDBConnection() {
+	        Connection dbConnection = null;
+	        try {
+	            Class.forName(DB_DRIVER);
+	        } catch (ClassNotFoundException e) {
+	            System.out.println(e.getMessage());
+	        }
+	        try {
+	            dbConnection = DriverManager.getConnection(DB_CONNECTION, DB_USER,
+	                    DB_PASSWORD);
+	            return dbConnection;
+	        } catch (SQLException e) {
+	            System.out.println(e.getMessage());
+	        }
+	        return dbConnection;
+	    }
+}
+
+
+
+
+
+
+
+
+
+
+package com.cboe.page;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import com.cboe.selenium.page.RentalApplicationPage;
+import com.cboe.slim.api.FixtureColumn;
+
+//Query Table
+public class FixtureSelectRentalApplication {
+	private final List<List<List<String>>> rentApp;
+
+	public FixtureSelectRentalApplication() {
+		final RentalApplicationPage rentAppPage = new RentalApplicationPage();
+
+		rentApp = new ArrayList<List<List<String>>>();
+		// first row
+		final List<String> cols = (new FixtureColumn(rentAppPage.getClass()
+				.getSimpleName())).getFixtureColumns();
+		rentApp.add(Arrays.asList(
+				Arrays.asList(cols.get(0), "tuyenlq"),
+				Arrays.asList(cols.get(1), "HAWAII")));
+		rentApp.add(Arrays.asList(
+				Arrays.asList(cols.get(0), rentAppPage.getEmail()),
+				Arrays.asList(cols.get(1), rentAppPage.getSate())));
+	}
+
+	public List<List<List<String>>> query() {
+		return rentApp;
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+package com.cboe.selenium.api;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ByIdOrName;
+import org.utils.ContextualProperties;
+
+import com.cboe.logs.ILogger;
+import com.cboe.logs.Log;
+
+public abstract class PageApi {
+	protected final PageDriver m_page;
+	protected final ContextualProperties m_pro;
+	private final ContextualProperties m_proSetUp;
+	private final ILogger logObserver = new Log();
+
+	protected PageDriver page() {
+		return m_page;
+	}
+
+	protected ContextualProperties pro() {
+		return m_pro;
+	}
+
+	public By createElementLocator(final String type, final String what) {
+		switch (type) {
+		case "className":
+			return By.className(what);
+		case "cssSelector":
+			return By.cssSelector(what);
+		case "id":
+			return By.id(what);
+		case "linkText":
+			return By.linkText(what);
+		case "name":
+			return By.name(what);
+		case "partialLinkText":
+			return By.partialLinkText(what);
+		case "tagName":
+			return By.tagName(what);
+		case "xpath":
+			return By.xpath(what);
+		case "IdOrName":
+			return new ByIdOrName(what);
+		default:
+			throw new IllegalArgumentException("Unsupported locator type: "
+					+ type + " with value: " + what);
+		}
+	}
+
+	protected void clickButton(final String elementName) {
+		// TODO Auto-generated method stub
+		m_page.clickButton(createElementLocator(resolveLocator(elementName),
+				m_pro.getProperty(elementName)));
+	}
+
+	protected void navigate(final String elementName) {
+		// TODO Auto-generated method stub
+		m_page.navigate(m_pro.getProperty(elementName));
+
+	}
+
+	protected void navigateToURL(final String elementName) {
+		// TODO Auto-generated method stub
+		//m_page.navigate(m_proSetUp.getProperty(elementName));
+		m_page.navigate(elementName);
+	}
+
+	protected void setValue(final String elementName, final String value) {
+		// TODO Auto-generated method stub
+		m_page.setText(
+				createElementLocator(resolveLocator(elementName),
+						m_pro.getProperty(elementName)), value);
+		logObserver.update("set " + elementName + " : " + value);
+	}
+
+	protected String getValue(final String elementName) {
+		// TODO Auto-generated method stub
+		return m_page.getText(createElementLocator(resolveLocator(elementName),
+				m_pro.getProperty(elementName)));
+	}
+
+	protected String resolveLocator(final String elementName) {
+		// TODO Auto-generated method stub
+		return elementName.substring(elementName.lastIndexOf(".") + 1);
+	}
+
+	protected void getProperties(final String fileName, final String... xPaths) {
+		InputStream mappingReader = null;
+		try {
+			// mappingReader = new
+			// FileInputStream(System.getProperty("user.dir")
+			// + File.separator
+			// + "src\\properties\\selenium\\"
+			// + fileName
+			// +".properties");
+			// mappingReader =
+			// PageApi.class.getResourceAsStream("/properties/selenium/LogonPage.properties");
+			mappingReader = new FileInputStream(System.getProperty("user.dir")
+					+ File.separator + "properties" + File.separator + fileName
+					+ ".properties");
+			m_pro.load(mappingReader);
+		} catch (final IOException ex) {
+			ex.printStackTrace();
+		} finally {
+			if (mappingReader != null) {
+				try {
+					mappingReader.close();
+				} catch (final IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+	}
+
+	public PageApi() {
+		m_page = new PageDriver();
+		m_pro = new ContextualProperties();
+		m_proSetUp = new ContextualProperties();
+	}
+
+	protected void close() {
+		// TODO Auto-generated method stub
+		m_page.close();
+
+	}
+}
+
+
+
+
+
+
+
+
+package com.cboe.selenium.api;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class PageDriver {
+	final WebDriver driver = SeleniumSession.getInstance().getDriver();
+
+	public void setText(final By locator, final String value) {
+		// TODO Auto-generated method stub
+		driver.findElement(locator).sendKeys(value);
+	}
+
+	public String getText(final By locator) {
+		// TODO Auto-generated method stub
+		return driver.findElement(locator).getAttribute("value");
+	}
+
+
+	public void clickButton(final By locator) {
+		// TODO Auto-generated method stub
+		driver.findElement(locator).click();
+	}
+
+	public void close() {
+		// TODO Auto-generated method stub
+		driver.quit();
+	}
+
+	public void navigate(final String url) {
+		// TODO Auto-generated method stub
+		driver.get(url);
+	}
+
+}
+
+
+
+
+
+
+
+
+
+package com.cboe.selenium.api;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+
+import com.cboe.setup.SetUpInfo;
+
+public class SeleniumSession {
+	// create an object of SingleObject
+	private static SeleniumSession instance = new SeleniumSession();
+
+	private SeleniumSession() {
+		if (((SetUpInfo.getSetup().getBrowser()).trim()).equalsIgnoreCase("Chrome")) {
+			driver = new ChromeDriver();
+			return;
+		}
+		else {
+			driver = new FirefoxDriver();
+			//driver = new ChromeDriver();
+		}
+		;
+
+	}
+
+	/** Web driver */
+	private static WebDriver driver;
+
+	// Get the only object available
+	public static SeleniumSession getInstance() {
+		return instance;
+	}
+
+	/*
+	 * public static void createDriver(){ driver = new FirefoxDriver(); }
+	 */
+
+	public WebDriver getDriver() {
+		return driver;
+	}
+
+	// Close the browser
+	public void closeWebdriver() {
+		SeleniumSession.driver.quit();
+		instance = null;
+	}
+}
+
+
+
+
+
+
+
+
+
+
+package com.cboe.selenium.page;
+
+import com.cboe.selenium.api.PageApi;
+
+public class RentalApplicationPage extends PageApi {
+	final String EMAIL = "rental.email.field.name";
+	final String STATE = "rental.state.field.name";
+	final String URL_BASE = "rental.urlBase";
+
+	public RentalApplicationPage() {
+		super();
+		getProperties(this.getClass().getSimpleName());
+		// TODO Auto-generated constructor stub
+	}
+
+	public boolean fillPersonalInformation(final String email,
+			final String state) {
+		// launch Firefox and direct it to the Base URL
+		navigate(URL_BASE);
+		// Email
+		setValue(EMAIL, email);
+		setValue(STATE, state);
+		return true;
+	}
+
+	public String getEmail() {
+		return getValue(EMAIL);
+	}
+
+	public String getSate() {
+		return getValue(STATE);
+	}
+
+	public void setWebText(final String objectName, final String sValue) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
+
+
+
+
+
+
+
+package com.cboe.selenium.page;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.Select;
+
+import com.cboe.selenium.api.PageApi;
+import com.cboe.selenium.api.SeleniumSession;
+import com.cboe.setup.SetUpInfo;
+
+public class SinglePage extends PageApi {
+		final WebDriver driver = SeleniumSession.getInstance().getDriver();		
+		
+		public SinglePage() {
+			super();
+			getProperties(SetUpInfo.getSetup().getPage());
+			// TODO Auto-generated constructor stub
+		}
+
+
+		public boolean setWebText(final String objectName, final String sValue) {
+			// TODO Auto-generated method stub
+			setValue(objectName, sValue);
+			return true;
+		}
+
+		@Override
+		public void navigate(final String sValue) {
+			// TODO Auto-generated method stub
+			navigateToURL(sValue);
+		}
+
+		public void closePage() {
+			// TODO Auto-generated method stub
+			close();
+		}
+
+
+		public void slectDropDownByValue(String objectName, String sValue) {
+			// TODO Auto-generated method stub			
+			//driver.findElement(createElementLocator(resolveLocator(objectName), m_pro.getProperty(objectName))).sendKeys(sValue);
+			Select select = new Select(driver.findElement(createElementLocator(resolveLocator(objectName), m_pro.getProperty(objectName))));
+			select.selectByVisibleText(sValue);
+		}
+		
+		public void selectOption(String objectName) {
+			// TODO Auto-generated method stub		
+			driver.findElement(createElementLocator(resolveLocator(objectName), m_pro.getProperty(objectName))).click();
+		}
+		
+}
+
+
+
+
+
+
+
+
+
+
+package com.cboe.setup;
+
+
+
+public class FillSetUpInfo {
+	private final SetUpInfo setUp = new SetUpInfo();
+
+	public boolean fillPage(final String sValue) {
+		setUp.setPage(sValue);
+		return true;
+	}
+
+	public boolean fillBrowser(final String sValue) {
+		setUp.setBrowser(sValue);
+		return true;
+	}
+
+	public boolean fillURL(final String sValue) {
+		setUp.setURL(sValue);
+		return true;
+
+	}
+
+	public boolean fillUserName(final String sValue) {
+		setUp.setUserName(sValue);
+		return true;
+	}
+
+	public boolean fillPassWord(final String sValue) {
+		setUp.setPassWord(sValue);
+		return true;
+	}
+}
+
+
+
+
+
+
+
+
+
+
+package com.cboe.setup;
+
+import org.setup.SetUp;
+
+//Script table
+public class FixtureSetUp {
+	SetUp m_setup;
+	public FixtureSetUp() {
+		m_setup = new SetUp();
+	}
+
+	public boolean setUpLog() {
+		m_setup.setUpLogProperties();
+		return true;
+	}
+
+	public boolean cleanLog() {
+		m_setup.cleanLog();
+		return true;
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+package com.cboe.setup;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class SetUpInfo {
+	private static	String sPage = "";
+	private static	String sBrowser = "";
+	private static	String sURL = "";
+	private static	String sUserName = "";
+	private static	String sPassWord = "";
+	private static	List<String> sTestSuit = new ArrayList<String>();
+
+	private static SetUpInfo sSetup = new SetUpInfo();
+
+	public void setTestCaseYes(String sValue) {
+		sTestSuit.add(sValue);
+	}
+	
+	public void setTestCaseNo(String sValue) {
+		sTestSuit.remove(sValue);
+	}
+	
+	public static List<String> getTestSuit() {
+		return sTestSuit;
+	}
+	
+	public static SetUpInfo getSetup() {
+		return sSetup;
+	}
+
+	public void setPage(final String sValue) {
+		sPage = sValue;
+	}
+
+	public String getPage() {
+		return sPage;
+	}
+
+	public void setBrowser(final String sValue) {
+		sBrowser = sValue;
+	}
+
+	public String getBrowser() {
+		return sBrowser;
+	}
+
+	public void setURL(final String sValue) {
+		sURL = sValue;
+	}
+
+	public String getURL() {
+		return sURL;
+	}
+
+	public void setUserName(final String sValue) {
+		sUserName = sValue;
+	}
+
+	public String getUserName() {
+		return sUserName;
+	}
+
+	public void setPassWord(final String sValue) {
+		sPassWord = sValue;
+	}
+
+	public String getPassWord() {
+		return sPassWord;
+	}
+}
+
+
+
+
+
+
+
+package com.cboe.slim.api;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixtureColumn {
+	final String DELIMETER = "  ";
+	final String fileName;
+
+	public FixtureColumn(final String fileName) {
+		this.fileName = fileName;
+	}
+
+	public List<String> getFixtureColumns() {
+		// TODO Auto-generated method stub
+		final Path file = Paths.get(System.getProperty("user.dir")
+				+ File.separator + "config" + File.separator + fileName
+				+ ".txt");
+
+		final List<String> cols = new ArrayList<String>();
+		final Charset charset = Charset.forName("US-ASCII");
+		try (BufferedReader reader = Files.newBufferedReader(file, charset)) {
+			String line = null;
+			while ((line = reader.readLine()) != null) {
+				final String trimLine = line.trim();
+				final int dot = trimLine.lastIndexOf(DELIMETER);
+				cols.add(trimLine.substring(0, dot));
+			}
+		} catch (final IOException x) {
+			System.err.format("IOException: %s%n", x);
+		}
+
+		return cols;
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+package org.setup;
+
+import org.utils.LogProperties;
+
+public class SetUp {
+	final LogProperties logProperties;
+
+	public SetUp() {
+		logProperties = new LogProperties();
+	}
+
+	public void setUpLogProperties() {
+		logProperties.setLogProperties();
+	}
+
+	public void cleanLog() {
+		// TODO Auto-generated method stub
+		logProperties.cleanLogFile();
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+/*
+ * @(#)ContextualProperties.java
+
+ */
+
+package org.utils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
+import org.apache.commons.lang3.StringUtils;
+
+public class ContextualProperties {
+
+	private final Properties m_mapping = new Properties();
+
+	public String getProperty(final String propertyName) {
+		String result = null;
+		result = m_mapping.getProperty(propertyName);
+		result = (result != null) ? result : m_mapping
+				.getProperty(propertyName);
+		return (StringUtils.isNotBlank(result)) ? result.trim() : result;
+	}
+
+	public void load(final InputStream mappingReader) throws IOException {
+		m_mapping.load(mappingReader);
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+package org.utils;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Properties;
+
+import org.apache.log4j.PropertyConfigurator;
+
+public class LogProperties {
+	final private String proFilepath = System.getProperty("user.dir")
+			+ File.separator + "properties" + File.separator
+			+ "log4j.properties";
+	final private Path logFile = Paths.get(System.getProperty("user.dir")
+			+ File.separator + "logs" + File.separator
+			+ "log4j-application.log");
+
+	public void setLogProperties() {
+		// TODO Auto-generated method stub
+		// log
+		InputStream configStream = null;
+		final Properties props = new Properties();
+		try {
+			configStream = new FileInputStream(proFilepath);
+			props.load(configStream);
+		} catch (final FileNotFoundException e11) {
+			// TODO Auto-generated catch block
+			e11.printStackTrace();
+		} catch (final IOException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		} finally {
+			if (configStream != null) {
+				try {
+					configStream.close();
+				} catch (final IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+		// props.setProperty("log4j.appender.file.File","D:\\Knowledge\\workspace\\FrameFitnesse\\logs\\log4j-application.log");
+		props.setProperty("log4j.appender.file.File", logFile.toString());
+		PropertyConfigurator.configure(props);
+	}
+
+	public void cleanLogFile() {
+		// TODO Auto-generated method stub
+		if ((logFile.toFile()).exists()) {
+			(logFile.toFile()).delete();
+		}
+	}
+
+}
+
+
+
+
+
+
+SuiteSetUp
+
+
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+
+|import        |
+|com.cboe.setup|
+|com.cboe.page |
+
+
+|script      |!-FillSetUpInfo-!                                 |
+|fillPage    |!-SinglePage-!                                    |
+|fillBrowser |!-Chrome-!                                        |
+|fillURL     |!-https://www.elbowspace.com/FRHformexample5.htm-!|
+|fillUserName|!-cboeuser-!                                      |
+|fillPassWord|!-12345678-!                                      |
+
+
+|script  |!-FixtureFillPage-!                               |
+|navigate|!-https://www.elbowspace.com/FRHformexample5.htm-!|
+
+
+
+
+
+
+
+TestVerifyCancelOrder
+
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+|import       |
+|com.cboe.page|
+
+|script    |!-FixtureFillPage-!                           |
+|setWebText|!-rental.email.field.name-!||!-tuyenlq@yahoo-!|
+
+|script              |!-FixtureFillPage-!                |
+|slectDropDownByValue|!-rental.state.xpath-!||!-Florida-!|
+
+|script      |!-FixtureFillPage-!       |
+|selectOption|!-rental.smoke.no.xpath-!||
+
+
+|!-Query:FixtureSelectDb-!|!-SELECT Name FROM TEST-!|
+|Col1                                               |
+|Hello                                              |
+|Hello                                              |
+|Hello                                              |
+|Hello                                              |
+|Hello1                                             |
+|Hello2                                             |
+
+
+|!-Query:FixtureSelectDb-!|!-SELECT LASTNAME, FIRSTNAME FROM Persons-!|
+|Col1                     |Col2                                       |
+|abc                      |cdf                                        |
+|abc                      |cdf                                        |
+
+
+
+
+
+
+SuiteTearDown
+
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+
+|import       |
+|com.cboe.page|
+
+|script|!-FixtureFillPage-!|
+|closePage                 |
